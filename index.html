@@ -1,0 +1,1370 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>قسم الثروة الحيوانية - كلية الطب البيطري - جامعة قناة السويس</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --green-dark: #1a5c2a;
+      --green-mid: #2e8b57;
+      --green-light: #52c278;
+      --gold: #e6a817;
+      --gold-light: #f5c842;
+      --brown: #7a4419;
+      --cream: #fdf6e3;
+      --orange: #e07b2a;
+      --teal: #0d7a6e;
+      --white: #ffffff;
+      --text-dark: #1a1a1a;
+      --text-mid: #3d3d3d;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: var(--cream);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* ===== SCROLLBAR ===== */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--cream); }
+    ::-webkit-scrollbar-thumb { background: var(--green-mid); border-radius: 4px; }
+
+    /* ===== NAVBAR ===== */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      background: rgba(26, 92, 42, 0.96);
+      backdrop-filter: blur(12px);
+      padding: 0 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-logo-icon {
+      width: 46px; height: 46px;
+      background: var(--gold);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--green-dark);
+      box-shadow: 0 0 12px rgba(230,168,23,0.5);
+      font-family: 'Tajawal', sans-serif;
+    }
+
+    .nav-logo-text {
+      color: var(--white);
+      font-family: 'Tajawal', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+    .nav-logo-text span { color: var(--gold-light); font-size: 12px; }
+
+    .nav-links {
+      display: flex;
+      gap: 6px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: rgba(255,255,255,0.85);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 25px;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .nav-links a:hover {
+      background: var(--gold);
+      color: var(--green-dark);
+      transform: translateY(-2px);
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: linear-gradient(135deg, #0d3d1a 0%, #1a5c2a 35%, #2e8b57 65%, #0d7a6e 100%);
+    }
+
+    .hero-bg-shapes {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .shape {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.12;
+      animation: floatShape 8s ease-in-out infinite;
+    }
+    .shape-1 { width: 500px; height: 500px; background: var(--gold); top: -150px; left: -100px; animation-delay: 0s; }
+    .shape-2 { width: 350px; height: 350px; background: var(--green-light); bottom: -80px; right: -80px; animation-delay: 2s; }
+    .shape-3 { width: 200px; height: 200px; background: var(--gold-light); top: 40%; right: 10%; animation-delay: 4s; }
+    .shape-4 { width: 150px; height: 150px; background: var(--teal); top: 20%; left: 15%; animation-delay: 6s; }
+
+    @keyframes floatShape {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-30px) scale(1.05); }
+    }
+
+    /* Grid pattern overlay */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(255,255,255,0.08) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding: 100px 20px 60px;
+      max-width: 900px;
+      animation: heroFadeIn 1.2s ease forwards;
+    }
+
+    @keyframes heroFadeIn {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(230,168,23,0.2);
+      border: 1.5px solid var(--gold);
+      color: var(--gold-light);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 24px;
+      border-radius: 30px;
+      margin-bottom: 28px;
+      letter-spacing: 1px;
+      font-family: 'Tajawal', sans-serif;
+      animation: heroFadeIn 1s ease 0.2s both;
+    }
+
+    .hero-university {
+      color: rgba(255,255,255,0.75);
+      font-size: 17px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      animation: heroFadeIn 1s ease 0.4s both;
+      font-family: 'Tajawal', sans-serif;
+    }
+
+    .hero-college {
+      color: var(--gold-light);
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 18px;
+      animation: heroFadeIn 1s ease 0.5s both;
+      font-family: 'Tajawal', sans-serif;
+    }
+
+    .hero-title {
+      font-family: 'Tajawal', sans-serif;
+      font-size: clamp(42px, 7vw, 80px);
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.15;
+      margin-bottom: 24px;
+      animation: heroFadeIn 1s ease 0.6s both;
+    }
+
+    .hero-title span {
+      background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--green-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-subtitle {
+      color: rgba(255,255,255,0.8);
+      font-size: 18px;
+      font-weight: 400;
+      line-height: 1.8;
+      margin-bottom: 48px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      animation: heroFadeIn 1s ease 0.8s both;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: heroFadeIn 1s ease 1s both;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold), var(--orange));
+      color: var(--white);
+      border: none;
+      padding: 16px 40px;
+      border-radius: 50px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 25px rgba(230,168,23,0.4);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 35px rgba(230,168,23,0.5);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--white);
+      border: 2px solid rgba(255,255,255,0.5);
+      padding: 14px 36px;
+      border-radius: 50px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.3s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      transform: translateY(-3px);
+    }
+
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 60px;
+      margin-top: 80px;
+      padding-top: 40px;
+      border-top: 1px solid rgba(255,255,255,0.15);
+      animation: heroFadeIn 1s ease 1.2s both;
+    }
+
+    .stat-item { text-align: center; }
+    .stat-num {
+      font-family: 'Tajawal', sans-serif;
+      font-size: 42px;
+      font-weight: 800;
+      color: var(--gold-light);
+      line-height: 1;
+      display: block;
+    }
+    .stat-label {
+      color: rgba(255,255,255,0.7);
+      font-size: 13px;
+      font-weight: 600;
+      margin-top: 6px;
+    }
+
+    /* ===== WAVE DIVIDER ===== */
+    .wave-divider {
+      width: 100%;
+      overflow: hidden;
+      line-height: 0;
+      margin-top: -2px;
+    }
+    .wave-divider svg { display: block; width: 100%; }
+
+    /* ===== SECTION BASE ===== */
+    section { padding: 100px 40px; }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 70px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--green-mid);
+      margin-bottom: 14px;
+      font-family: 'Tajawal', sans-serif;
+      position: relative;
+      padding: 0 30px;
+    }
+
+    .section-tag::before, .section-tag::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      width: 20px;
+      height: 2px;
+      background: var(--green-mid);
+    }
+    .section-tag::before { right: 0; }
+    .section-tag::after { left: 0; }
+
+    .section-title {
+      font-family: 'Tajawal', sans-serif;
+      font-size: clamp(28px, 4vw, 44px);
+      font-weight: 800;
+      color: var(--green-dark);
+      margin-bottom: 16px;
+      line-height: 1.3;
+    }
+
+    .section-desc {
+      color: #666;
+      font-size: 16px;
+      max-width: 560px;
+      margin: 0 auto;
+      line-height: 1.9;
+    }
+
+    /* ===== ABOUT SECTION ===== */
+    #about { background: var(--cream); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      max-width: 1100px;
+      margin: 0 auto;
+      align-items: center;
+    }
+
+    .about-visual {
+      position: relative;
+    }
+
+    .about-card-main {
+      background: linear-gradient(135deg, var(--green-dark), var(--teal));
+      border-radius: 24px;
+      padding: 50px 40px;
+      color: white;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(26,92,42,0.3);
+    }
+
+    .about-card-main::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 200px; height: 200px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 50%;
+    }
+
+    .about-card-main::after {
+      content: '';
+      position: absolute;
+      bottom: -40px; left: -40px;
+      width: 150px; height: 150px;
+      background: rgba(230,168,23,0.1);
+      border-radius: 50%;
+    }
+
+    .about-icon-big {
+      width: 80px; height: 80px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 20px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 24px;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 32px;
+      font-weight: 900;
+      color: var(--gold-light);
+    }
+
+    .about-card-main h3 {
+      font-family: 'Tajawal', sans-serif;
+      font-size: 26px;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .about-card-main p {
+      font-size: 15px;
+      line-height: 1.9;
+      opacity: 0.9;
+    }
+
+    .about-float-card {
+      position: absolute;
+      bottom: -30px;
+      left: -30px;
+      background: var(--white);
+      border-radius: 16px;
+      padding: 20px 24px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+      border-right: 5px solid var(--gold);
+    }
+
+    .about-float-card .num {
+      font-family: 'Tajawal', sans-serif;
+      font-size: 36px;
+      font-weight: 900;
+      color: var(--green-dark);
+      line-height: 1;
+    }
+
+    .about-float-card .txt {
+      font-size: 13px;
+      color: #888;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    .about-content h2 {
+      font-family: 'Tajawal', sans-serif;
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--green-dark);
+      margin-bottom: 20px;
+      line-height: 1.4;
+    }
+
+    .about-content p {
+      color: #555;
+      font-size: 16px;
+      line-height: 1.9;
+      margin-bottom: 30px;
+    }
+
+    .about-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .about-feature {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--white);
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+      border: 1px solid rgba(46,139,87,0.1);
+      transition: all 0.3s ease;
+    }
+
+    .about-feature:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(46,139,87,0.15);
+    }
+
+    .feature-dot {
+      width: 12px; height: 12px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
+    .feature-dot.gold { background: var(--gold); }
+    .feature-dot.green { background: var(--green-mid); }
+    .feature-dot.teal { background: var(--teal); }
+    .feature-dot.orange { background: var(--orange); }
+
+    .about-feature span {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-mid);
+    }
+
+    /* ===== COURSES SECTION ===== */
+    #courses {
+      background: linear-gradient(180deg, #f0faf4 0%, var(--cream) 100%);
+    }
+
+    .year-block {
+      max-width: 1100px;
+      margin: 0 auto 60px;
+    }
+
+    .year-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+
+    .year-badge {
+      background: linear-gradient(135deg, var(--green-dark), var(--green-mid));
+      color: var(--white);
+      font-family: 'Tajawal', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 8px 22px;
+      border-radius: 30px;
+      box-shadow: 0 4px 15px rgba(26,92,42,0.3);
+    }
+
+    .year-badge.second { background: linear-gradient(135deg, var(--teal), #0a9e8e); }
+
+    .year-line {
+      flex: 1;
+      height: 2px;
+      background: linear-gradient(90deg, rgba(46,139,87,0.3), transparent);
+      min-width: 200px;
+    }
+
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .course-card {
+      background: var(--white);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+      transition: all 0.4s ease;
+      position: relative;
+      border: 1px solid rgba(0,0,0,0.05);
+    }
+
+    .course-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.12);
+    }
+
+    .course-card-top {
+      padding: 32px 28px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .course-card-top::after {
+      content: '';
+      position: absolute;
+      top: -30px; left: -30px;
+      width: 120px; height: 120px;
+      border-radius: 50%;
+      opacity: 0.12;
+    }
+
+    .cc-green .course-card-top { background: linear-gradient(135deg, #e8f7ef, #d0f0df); }
+    .cc-green .course-card-top::after { background: var(--green-mid); }
+
+    .cc-gold .course-card-top { background: linear-gradient(135deg, #fef9e7, #fdf0c0); }
+    .cc-gold .course-card-top::after { background: var(--gold); }
+
+    .cc-teal .course-card-top { background: linear-gradient(135deg, #e0f5f3, #c0ebe8); }
+    .cc-teal .course-card-top::after { background: var(--teal); }
+
+    .cc-orange .course-card-top { background: linear-gradient(135deg, #fef0e0, #fde0bf); }
+    .cc-orange .course-card-top::after { background: var(--orange); }
+
+    .course-icon {
+      width: 60px; height: 60px;
+      border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 18px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cc-green .course-icon { background: var(--green-mid); }
+    .cc-gold .course-icon { background: var(--gold); }
+    .cc-teal .course-icon { background: var(--teal); }
+    .cc-orange .course-icon { background: var(--orange); }
+
+    .course-icon svg { width: 28px; height: 28px; fill: white; }
+
+    .course-name {
+      font-family: 'Tajawal', sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--green-dark);
+      margin-bottom: 6px;
+      position: relative; z-index: 1;
+    }
+
+    .course-year-tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: #888;
+      letter-spacing: 1px;
+      position: relative; z-index: 1;
+    }
+
+    .course-card-body {
+      padding: 20px 28px 28px;
+    }
+
+    .course-desc {
+      font-size: 14px;
+      color: #666;
+      line-height: 1.8;
+      margin-bottom: 20px;
+    }
+
+    .course-topics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .topic-tag {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 14px;
+      border-radius: 20px;
+    }
+
+    .cc-green .topic-tag { background: #e8f7ef; color: var(--green-dark); }
+    .cc-gold .topic-tag { background: #fef9e7; color: #8a6300; }
+    .cc-teal .topic-tag { background: #e0f5f3; color: var(--teal); }
+    .cc-orange .topic-tag { background: #fef0e0; color: #9a4a00; }
+
+    .semester-badges {
+      display: flex;
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(0,0,0,0.07);
+    }
+
+    .sem-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--white);
+      padding: 6px 14px;
+      border-radius: 20px;
+    }
+
+    .sem-1 { background: var(--teal); }
+    .sem-2 { background: var(--orange); }
+    .sem-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.6);
+    }
+
+    /* 2nd year grid */
+    .courses-grid-single {
+      display: grid;
+      grid-template-columns: 1fr;
+      max-width: 600px;
+    }
+
+    .course-card.wide .course-card-top { padding: 40px 40px 32px; }
+    .course-card.wide .course-name { font-size: 28px; }
+    .course-card.wide .course-card-body { padding: 24px 40px 36px; }
+    .course-card.wide .course-desc { font-size: 15px; }
+
+    /* ===== MISSION SECTION ===== */
+    #mission {
+      background: linear-gradient(135deg, var(--green-dark) 0%, var(--teal) 50%, #1a5c2a 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #mission::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(255,255,255,0.05) 1px, transparent 1px);
+      background-size: 30px 30px;
+      pointer-events: none;
+    }
+
+    #mission .section-title { color: var(--white); }
+    #mission .section-tag { color: var(--gold-light); }
+    #mission .section-tag::before,
+    #mission .section-tag::after { background: var(--gold-light); }
+    #mission .section-desc { color: rgba(255,255,255,0.75); }
+
+    .mission-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .mission-card {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 20px;
+      padding: 36px 28px;
+      text-align: center;
+      transition: all 0.4s ease;
+      backdrop-filter: blur(10px);
+    }
+
+    .mission-card:hover {
+      background: rgba(255,255,255,0.13);
+      transform: translateY(-6px);
+      border-color: var(--gold);
+    }
+
+    .mission-card-icon {
+      width: 64px; height: 64px;
+      background: linear-gradient(135deg, var(--gold), var(--orange));
+      border-radius: 18px;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 24px;
+      box-shadow: 0 8px 20px rgba(230,168,23,0.3);
+    }
+
+    .mission-card-icon svg { width: 30px; height: 30px; fill: white; }
+
+    .mission-card h3 {
+      font-family: 'Tajawal', sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 14px;
+    }
+
+    .mission-card p {
+      font-size: 14px;
+      color: rgba(255,255,255,0.75);
+      line-height: 1.9;
+    }
+
+    /* ===== CONTACT SECTION ===== */
+    #contact {
+      background: var(--cream);
+    }
+
+    .contact-wrapper {
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .contact-info h2 {
+      font-family: 'Tajawal', sans-serif;
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--green-dark);
+      margin-bottom: 20px;
+      line-height: 1.4;
+    }
+
+    .contact-info p {
+      color: #666;
+      font-size: 15px;
+      line-height: 1.9;
+      margin-bottom: 32px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .contact-item-icon {
+      width: 48px; height: 48px;
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .ci-green { background: #e8f7ef; }
+    .ci-gold { background: #fef9e7; }
+    .ci-teal { background: #e0f5f3; }
+
+    .contact-item-icon svg { width: 22px; height: 22px; }
+
+    .contact-item-text strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--green-dark);
+      margin-bottom: 3px;
+    }
+
+    .contact-item-text span {
+      font-size: 13px;
+      color: #888;
+    }
+
+    .contact-form-card {
+      background: var(--white);
+      border-radius: 24px;
+      padding: 40px 36px;
+      box-shadow: 0 15px 50px rgba(0,0,0,0.1);
+      border-top: 5px solid var(--gold);
+    }
+
+    .contact-form-card h3 {
+      font-family: 'Tajawal', sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--green-dark);
+      margin-bottom: 28px;
+    }
+
+    .form-group { margin-bottom: 20px; }
+
+    .form-group label {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-mid);
+      margin-bottom: 8px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 16px;
+      border: 2px solid #e5e5e5;
+      border-radius: 12px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 14px;
+      color: var(--text-dark);
+      background: #fafafa;
+      transition: border-color 0.3s ease;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--green-mid);
+      background: var(--white);
+    }
+
+    .form-group textarea { resize: vertical; min-height: 100px; }
+
+    .btn-submit {
+      width: 100%;
+      background: linear-gradient(135deg, var(--green-dark), var(--green-mid));
+      color: var(--white);
+      border: none;
+      padding: 16px;
+      border-radius: 12px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 6px 20px rgba(26,92,42,0.3);
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(26,92,42,0.4);
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--green-dark);
+      color: rgba(255,255,255,0.75);
+      text-align: center;
+      padding: 40px 20px;
+      border-top: 4px solid var(--gold);
+    }
+
+    .footer-logo {
+      font-family: 'Tajawal', sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+
+    .footer-logo span { color: var(--gold-light); }
+
+    footer p {
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+
+    .footer-divider {
+      width: 60px;
+      height: 3px;
+      background: var(--gold);
+      margin: 20px auto;
+      border-radius: 2px;
+    }
+
+    footer .copy {
+      font-size: 13px;
+      color: rgba(255,255,255,0.4);
+    }
+
+    /* ===== SCROLL ANIMATIONS ===== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      .about-grid, .contact-wrapper { grid-template-columns: 1fr; }
+      .courses-grid { grid-template-columns: 1fr; }
+      .mission-cards { grid-template-columns: 1fr; }
+      .hero-stats { gap: 30px; }
+      .nav-links { display: none; }
+      .about-float-card { left: 10px; bottom: -20px; }
+      section { padding: 60px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="nav-logo">
+      <div class="nav-logo-icon">ث</div>
+      <div class="nav-logo-text">
+        قسم الثروة الحيوانية
+        <br>
+        <span>كلية الطب البيطري - جامعة قناة السويس</span>
+      </div>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#about">عن القسم</a></li>
+      <li><a href="#courses">المقررات</a></li>
+      <li><a href="#mission">رسالتنا</a></li>
+      <li><a href="#contact">تواصل معنا</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-bg-shapes">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+      <div class="shape shape-3"></div>
+      <div class="shape shape-4"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">جامعة قناة السويس</div>
+      <div class="hero-university">كلية الطب البيطري</div>
+      <div class="hero-college">Faculty of Veterinary Medicine</div>
+      <h1 class="hero-title">
+        قسم
+        <span>الثروة الحيوانية</span>
+      </h1>
+      <p class="hero-subtitle">
+        نرعى مستقبل العلوم الحيوانية من خلال برامج أكاديمية متميزة تجمع بين الأسس النظرية الراسخة والتطبيق العملي الحديث
+      </p>
+      <div class="hero-cta">
+        <a href="#courses" class="btn-primary">استعرض المقررات</a>
+        <a href="#about" class="btn-secondary">اعرف أكثر</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-num">4</span>
+          <div class="stat-label">مقررات دراسية</div>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">2</span>
+          <div class="stat-label">فرق دراسية</div>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">3</span>
+          <div class="stat-label">فصول دراسية</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WAVE -->
+  <div class="wave-divider">
+    <svg viewBox="0 0 1440 80" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <path d="M0,40 C360,80 1080,0 1440,40 L1440,80 L0,80 Z" fill="#fdf6e3"/>
+    </svg>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-grid">
+      <div class="about-visual reveal">
+        <div class="about-card-main">
+          <div class="about-icon-big">ح</div>
+          <h3>قسم الثروة الحيوانية</h3>
+          <p>
+            يهدف القسم إلى تزويد الطلاب بالمعرفة الشاملة في علوم الثروة الحيوانية، من الإحصاء الحيوي والوراثة حتى اقتصاديات الإنتاج الحيواني، مما يؤهلهم لمواجهة تحديات الواقع العملي.
+          </p>
+        </div>
+        <div class="about-float-card">
+          <div class="num">4</div>
+          <div class="txt">مقررات دراسية متخصصة</div>
+        </div>
+      </div>
+      <div class="about-content reveal reveal-delay-2">
+        <h2>نبني جيلاً من العلماء والمتخصصين</h2>
+        <p>
+          قسم الثروة الحيوانية بكلية الطب البيطري جامعة قناة السويس يوفر بيئة تعليمية متميزة تجمع بين العلم والتطبيق، ويضم كادراً أكاديمياً متخصصاً يسعى دائماً لرفع مستوى الطلاب وتأهيلهم لسوق العمل.
+        </p>
+        <div class="about-features">
+          <div class="about-feature">
+            <div class="feature-dot gold"></div>
+            <span>إحصاء حيوي</span>
+          </div>
+          <div class="about-feature">
+            <div class="feature-dot green"></div>
+            <span>علم الوراثة</span>
+          </div>
+          <div class="about-feature">
+            <div class="feature-dot teal"></div>
+            <span>اقتصاد زراعي</span>
+          </div>
+          <div class="about-feature">
+            <div class="feature-dot orange"></div>
+            <span>علم الإنتاج الحيواني</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COURSES -->
+  <section id="courses">
+    <div class="section-header reveal">
+      <div class="section-tag">المقررات الدراسية</div>
+      <h2 class="section-title">ماذا ستتعلم في القسم؟</h2>
+      <p class="section-desc">مقررات متنوعة ومتكاملة تغطي أهم محاور علوم الثروة الحيوانية للفرقتين الأولى والثانية</p>
+    </div>
+
+    <!-- الفرقة الأولى -->
+    <div class="year-block">
+      <div class="year-label reveal">
+        <div class="year-badge">الفرقة الأولى</div>
+        <div class="year-line"></div>
+      </div>
+      <div class="courses-grid">
+
+        <!-- إحصاء حيوي -->
+        <div class="course-card cc-green reveal reveal-delay-1">
+          <div class="course-card-top">
+            <div class="course-icon">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M3 3v18h18v-2H5V3H3zm4 12l4-4 4 4 5-5-1.4-1.4L15 12.2l-4-4-4 4L7 15z"/>
+              </svg>
+            </div>
+            <div class="course-name">الإحصاء الحيوي</div>
+            <div class="course-year-tag">الفرقة الأولى - ترم واحد</div>
+          </div>
+          <div class="course-card-body">
+            <p class="course-desc">
+              يتناول المفاهيم الأساسية للإحصاء وتطبيقاتها في علوم الحياة والبيطرة، من جمع البيانات وتحليلها حتى الاستدلال الإحصائي واتخاذ القرارات العلمية.
+            </p>
+            <div class="course-topics">
+              <span class="topic-tag">التوزيعات الإحصائية</span>
+              <span class="topic-tag">اختبارات الفرضيات</span>
+              <span class="topic-tag">الانحدار والارتباط</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- وراثة -->
+        <div class="course-card cc-gold reveal reveal-delay-2">
+          <div class="course-card-top">
+            <div class="course-icon">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 3C8 3 4 5.5 4 10c0 2.8 1.4 5.3 3.7 6.8C8.5 17.5 9 18.7 9 20h2v-1h2v1h2c0-1.3.5-2.5 1.3-3.2C18.6 15.3 20 12.8 20 10c0-4.5-4-7-8-7zm0 2c3.2 0 6 2 6 5 0 2.1-1.1 4-3 5.2V16h-6v-.8C7.1 14 6 12.1 6 10c0-3 2.8-5 6-5z"/>
+              </svg>
+            </div>
+            <div class="course-name">الوراثة</div>
+            <div class="course-year-tag">الفرقة الأولى - ترم واحد</div>
+          </div>
+          <div class="course-card-body">
+            <p class="course-desc">
+              دراسة مبادئ الوراثة وتطبيقاتها في تربية الحيوانات وتحسين إنتاجها، بما يشمل قوانين مندل والوراثة الكمية وتحسين السلالات الحيوانية.
+            </p>
+            <div class="course-topics">
+              <span class="topic-tag">قوانين مندل</span>
+              <span class="topic-tag">الوراثة الجزيئية</span>
+              <span class="topic-tag">تحسين السلالات</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- اقتصاد -->
+        <div class="course-card cc-teal reveal reveal-delay-3">
+          <div class="course-card-top">
+            <div class="course-icon">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/>
+              </svg>
+            </div>
+            <div class="course-name">الاقتصاد الزراعي</div>
+            <div class="course-year-tag">الفرقة الأولى - ترم واحد</div>
+          </div>
+          <div class="course-card-body">
+            <p class="course-desc">
+              يتناول المبادئ الاقتصادية المطبقة في مجال الإنتاج الحيواني والزراعي، بما في ذلك دراسة التكاليف والإيرادات وتحليل الجدوى الاقتصادية للمشاريع.
+            </p>
+            <div class="course-topics">
+              <span class="topic-tag">تحليل التكاليف</span>
+              <span class="topic-tag">الجدوى الاقتصادية</span>
+              <span class="topic-tag">اقتصاد الإنتاج</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- الفرقة الثانية -->
+    <div class="year-block">
+      <div class="year-label reveal">
+        <div class="year-badge second">الفرقة الثانية</div>
+        <div class="year-line"></div>
+      </div>
+      <div class="courses-grid-single">
+        <div class="course-card cc-orange wide reveal">
+          <div class="course-card-top">
+            <div class="course-icon">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M19 3H5C3.9 3 3 3.9 3 5v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 3c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm7 13H5v-.23c0-.62.28-1.2.76-1.58C7.47 15.82 9.64 15 12 15s4.53.82 6.24 2.19c.48.38.76.97.76 1.58V19z"/>
+              </svg>
+            </div>
+            <div class="course-name">الإنتاج الحيواني</div>
+            <div class="course-year-tag">الفرقة الثانية - ترمين دراسيين</div>
+          </div>
+          <div class="course-card-body">
+            <p class="course-desc">
+              مقرر شامل يمتد على ترمين دراسيين ويغطي مفاهيم وأسس الإنتاج الحيواني، بما في ذلك إنتاج الألبان واللحوم والدواجن ورعاية الحيوانات وتربيتها وفق أحدث الأساليب العلمية والتطبيقية.
+            </p>
+            <div class="course-topics">
+              <span class="topic-tag">إنتاج الألبان</span>
+              <span class="topic-tag">إنتاج اللحوم</span>
+              <span class="topic-tag">إنتاج الدواجن</span>
+              <span class="topic-tag">تغذية الحيوان</span>
+              <span class="topic-tag">رعاية الحيوانات</span>
+              <span class="topic-tag">إدارة المزارع</span>
+            </div>
+            <div class="semester-badges">
+              <div class="sem-badge sem-1">
+                <div class="sem-dot"></div>
+                الترم الأول
+              </div>
+              <div class="sem-badge sem-2">
+                <div class="sem-dot"></div>
+                الترم الثاني
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MISSION -->
+  <section id="mission">
+    <div class="section-header reveal">
+      <div class="section-tag">رسالتنا ورؤيتنا</div>
+      <h2 class="section-title">لماذا قسم الثروة الحيوانية؟</h2>
+      <p class="section-desc">نسعى لتخريج متخصصين قادرين على المساهمة في تطوير قطاع الثروة الحيوانية في مصر والعالم العربي</p>
+    </div>
+    <div class="mission-cards">
+      <div class="mission-card reveal reveal-delay-1">
+        <div class="mission-card-icon">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2L13.09 8.26L22 9.27L16 14.14L17.18 21.02L12 17.77L6.82 21.02L8 14.14L2 9.27L10.91 8.26L12 2Z"/>
+          </svg>
+        </div>
+        <h3>التميز الأكاديمي</h3>
+        <p>مناهج دراسية محدثة تواكب أحدث التطورات العلمية في مجال الثروة الحيوانية وعلوم الإنتاج</p>
+      </div>
+      <div class="mission-card reveal reveal-delay-2">
+        <div class="mission-card-icon">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14l-5-5 1.41-1.41L12 14.17l7.59-7.59L21 8l-9 9z"/>
+          </svg>
+        </div>
+        <h3>التطبيق العملي</h3>
+        <p>ربط المعرفة النظرية بالتطبيق العملي من خلال التدريبات الميدانية وزيارات المزارع والمنشآت البيطرية</p>
+      </div>
+      <div class="mission-card reveal reveal-delay-3">
+        <div class="mission-card-icon">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
+          </svg>
+        </div>
+        <h3>بيئة تعليمية داعمة</h3>
+        <p>كادر أكاديمي متميز يحرص على دعم الطلاب وتوجيههم طوال مسيرتهم الدراسية</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-header reveal">
+      <div class="section-tag">تواصل معنا</div>
+      <h2 class="section-title">هل لديك استفسار؟</h2>
+      <p class="section-desc">نحن هنا للإجابة على جميع تساؤلاتك حول القسم والمقررات الدراسية</p>
+    </div>
+    <div class="contact-wrapper">
+      <div class="contact-info reveal">
+        <h2>تواصل مع قسم الثروة الحيوانية</h2>
+        <p>يسعدنا التواصل معك للإجابة على استفساراتك حول المقررات والجداول الدراسية وأي معلومات تخص القسم.</p>
+
+        <div class="contact-item">
+          <div class="contact-item-icon ci-green">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#2e8b57" stroke-width="2" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" fill="#2e8b57"/>
+            </svg>
+          </div>
+          <div class="contact-item-text">
+            <strong>العنوان</strong>
+            <span>كلية الطب البيطري - جامعة قناة السويس - الإسماعيلية</span>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-item-icon ci-gold">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" fill="#e6a817"/>
+            </svg>
+          </div>
+          <div class="contact-item-text">
+            <strong>البريد الالكتروني</strong>
+            <span>animalproduction@vet.suez.edu.eg</span>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-item-icon ci-teal">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" fill="#0d7a6e"/>
+            </svg>
+          </div>
+          <div class="contact-item-text">
+            <strong>الهاتف</strong>
+            <span>064-xxxxxxx</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form-card reveal reveal-delay-2">
+        <h3>أرسل استفسارك</h3>
+        <form onsubmit="handleSubmit(event)">
+          <div class="form-group">
+            <label>الاسم الكامل</label>
+            <input type="text" placeholder="ادخل اسمك الكامل" required />
+          </div>
+          <div class="form-group">
+            <label>البريد الالكتروني</label>
+            <input type="email" placeholder="example@email.com" required />
+          </div>
+          <div class="form-group">
+            <label>الفرقة الدراسية</label>
+            <select>
+              <option value="">اختر الفرقة</option>
+              <option value="1">الفرقة الأولى</option>
+              <option value="2">الفرقة الثانية</option>
+              <option value="other">أخرى</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>رسالتك</label>
+            <textarea placeholder="اكتب استفسارك هنا..."></textarea>
+          </div>
+          <button type="submit" class="btn-submit" id="submitBtn">ارسال الاستفسار</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">قسم <span>الثروة الحيوانية</span></div>
+    <p>كلية الطب البيطري - جامعة قناة السويس</p>
+    <div class="footer-divider"></div>
+    <p class="copy">جميع الحقوق محفوظة &copy; 2025 - قسم الثروة الحيوانية</p>
+  </footer>
+
+  <script>
+    // Reveal on scroll
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => observer.observe(el));
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener('click', e => {
+        e.preventDefault();
+        const target = document.querySelector(link.getAttribute('href'));
+        if (target) target.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    // Form submit
+    function handleSubmit(e) {
+      e.preventDefault();
+      const btn = document.getElementById('submitBtn');
+      btn.textContent = 'جاري الإرسال...';
+      btn.style.background = 'linear-gradient(135deg, #888, #aaa)';
+      setTimeout(() => {
+        btn.textContent = 'تم الإرسال بنجاح!';
+        btn.style.background = 'linear-gradient(135deg, #0d7a6e, #52c278)';
+        setTimeout(() => {
+          btn.textContent = 'ارسال استفسار آخر';
+          btn.style.background = 'linear-gradient(135deg, #1a5c2a, #2e8b57)';
+          e.target.reset();
+        }, 2500);
+      }, 1500);
+    }
+  </script>
+</body>
+</html>
